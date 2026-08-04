@@ -1,0 +1,476 @@
+/* ---------------------------------------------------------------------------
+   Design system: "gallery minimal"
+   Paper-and-ink palette, serif display type, hairline rules, restrained motion.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* surfaces */
+  --paper: #fafaf7;
+  --surface: #ffffff;
+  --canvas: #f1f1eb; /* cover-art background */
+  --ink-block: #16161a; /* dark blocks (code, contact band) */
+
+  /* ink */
+  --ink: #1a1a1e;
+  --ink-2: #5f5f66;
+  --ink-3: #9c9c95;
+  --ink-on-dark: #f0f0ea;
+
+  /* rules */
+  --line: #e6e6df;
+  --line-strong: #cfcfc6;
+
+  /* a single restrained accent, used for hover states and fine details only */
+  --accent: #8a3033;
+
+  /* type */
+  --serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* layout */
+  --max: 1120px;
+  --pad: clamp(20px, 4.5vw, 52px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 430;
+  font-optical-sizing: auto;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---- primitives ---------------------------------------------------------- */
+
+.container {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* small-caps section label */
+.label {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 550;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.hairline {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+/* inline text link with animated underline */
+.tlink {
+  position: relative;
+  display: inline-block;
+  font-weight: 500;
+  color: var(--ink);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: color 0.25s var(--ease);
+  padding-bottom: 1px;
+}
+
+.tlink:hover {
+  color: var(--accent);
+}
+
+/* pill button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease),
+    color 0.25s var(--ease);
+}
+
+.button:hover {
+  border-color: var(--ink);
+}
+
+.button.solid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.button.solid:hover {
+  background: #000;
+}
+
+/* category marker: colored dot + small caps */
+.cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.cat .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* stack / tag chips */
+.chip {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--ink-2);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+/* ---- project card -------------------------------------------------------- */
+
+.card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 1px 0 rgba(26, 26, 30, 0.02), 0 12px 32px -20px rgba(26, 26, 30, 0.18);
+}
+
+.card .cover {
+  aspect-ratio: 16 / 9;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+}
+
+.card .cover img,
+.card .cover svg,
+.card .cover video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* crop from the bottom, never the title area of diagrams/screenshots */
+  object-position: center top;
+  transition: transform 0.6s var(--ease);
+}
+
+.card:hover .cover img,
+.card:hover .cover svg {
+  transform: scale(1.025);
+}
+
+.card .body {
+  padding: 18px 20px 20px;
+}
+
+.card .title {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 450;
+  letter-spacing: -0.008em;
+  line-height: 1.2;
+  margin-top: 9px;
+  transition: color 0.25s var(--ease);
+}
+
+.card:hover .title {
+  color: var(--accent);
+}
+
+.card .summary {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin-top: 7px;
+}
+
+.card .meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card .adoption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-top: 10px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f9e44;
+  flex-shrink: 0;
+}
+
+.card .year {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- project grid -------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 26px;
+}
+
+/* ---- metrics ------------------------------------------------------------- */
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(28px, 6vw, 72px);
+}
+
+.metric .value {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-weight: 420;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.metric .mlabel {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-top: 7px;
+  max-width: 16ch;
+}
+
+/* ---- long-form prose (project writeups) ---------------------------------- */
+
+.prose {
+  max-width: 66ch;
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: #2c2c31;
+}
+
+.prose h2 {
+  font-size: 1.55rem;
+  font-weight: 460;
+  margin: 2.4em 0 0.65em;
+}
+
+.prose h3 {
+  font-size: 1.2rem;
+  font-weight: 480;
+  margin: 1.9em 0 0.5em;
+}
+
+.prose p {
+  margin: 0 0 1.15em;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.15em;
+  padding-left: 1.3em;
+}
+
+.prose li {
+  margin-bottom: 0.4em;
+}
+
+.prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+
+.prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prose code {
+  font-size: 0.86em;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.12em 0.38em;
+}
+
+.prose pre {
+  background: var(--ink-block);
+  color: var(--ink-on-dark);
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin: 0 0 1.3em;
+}
+
+.prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose blockquote {
+  margin: 1.6em 0;
+  padding-left: 1.2rem;
+  border-left: 2px solid var(--line-strong);
+  font-family: var(--serif);
+  font-size: 1.18em;
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.prose img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 1.6em 0;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.4em 0;
+}
+
+/* ---- reveal-on-scroll ----------------------------------------------------- */
+
+/* gated on .js so everything stays visible without JavaScript */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card .cover img,
+  .card .cover svg,
+  .card .cover video {
+    transition: none;
+  }
+}
+
+/* ---- utility -------------------------------------------------------------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

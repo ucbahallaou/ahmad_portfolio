@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <rect width="1200" height="675" fill="#fbfbf8"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1a1a1e"/>
+    </marker>
+  </defs>
+
+  <text x="60" y="66" font-size="13" letter-spacing="2.5" fill="#9c9c95">FLUX · TWO BUSINESS LINES, ONE LEDGER</text>
+
+  <rect x="60" y="210" width="200" height="100" rx="10" fill="#1a1a1e"/>
+  <text x="84" y="252" font-size="16.5" font-weight="600" fill="#fafaf7">Auction purchase</text>
+  <text x="84" y="278" font-size="13" fill="#b9b9b0">VIN-decoded intake</text>
+
+  <line x1="260" y1="238" x2="334" y2="166" stroke="#1a1a1e" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="260" y1="284" x2="334" y2="356" stroke="#1a1a1e" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <text x="340" y="110" font-size="12" letter-spacing="2" fill="#9c9c95">LANE A · LOCAL RETAIL</text>
+  <rect x="340" y="126" width="190" height="80" rx="10" fill="#ffffff" stroke="#1a1a1e" stroke-width="1.5"/>
+  <text x="360" y="160" font-size="15.5" font-weight="600" fill="#1a1a1e">Listed &amp; sold</text>
+  <text x="360" y="184" font-size="13" fill="#5f5f66">kanban → sold</text>
+
+  <line x1="530" y1="166" x2="602" y2="166" stroke="#1a1a1e" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="608" y="126" width="190" height="80" rx="10" fill="#ffffff" stroke="#1a1a1e" stroke-width="1.5"/>
+  <text x="628" y="160" font-size="15.5" font-weight="600" fill="#1a1a1e">Payment in</text>
+  <text x="628" y="184" font-size="13" fill="#5f5f66">tracked to the dollar</text>
+
+  <text x="340" y="300" font-size="12" letter-spacing="2" fill="#9c9c95">LANE B · INTERNATIONAL EXPORT</text>
+  <rect x="340" y="316" width="160" height="80" rx="10" fill="#ffffff" stroke="#1a1a1e" stroke-width="1.5"/>
+  <text x="358" y="350" font-size="15.5" font-weight="600" fill="#1a1a1e">To partner</text>
+  <text x="358" y="374" font-size="13" fill="#5f5f66">export pipeline</text>
+
+  <line x1="500" y1="356" x2="544" y2="356" stroke="#1a1a1e" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="550" y="316" width="160" height="80" rx="10" fill="#ffffff" stroke="#1a1a1e" stroke-width="1.5"/>
+  <text x="568" y="350" font-size="15.5" font-weight="600" fill="#1a1a1e">Partner sale</text>
+  <text x="568" y="374" font-size="13" fill="#5f5f66">profit reported</text>
+
+  <line x1="710" y1="356" x2="754" y2="356" stroke="#1a1a1e" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="760" y="316" width="170" height="80" rx="10" fill="#ffffff" stroke="#1a1a1e" stroke-width="1.5"/>
+  <text x="778" y="350" font-size="15.5" font-weight="600" fill="#1a1a1e">Wire received</text>
+  <text x="778" y="374" font-size="13" fill="#5f5f66">amount owed settles</text>
+
+  <line x1="703" y1="206" x2="640" y2="466" stroke="#9c9c95" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="845" y1="396" x2="700" y2="470" stroke="#9c9c95" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="300" y="474" width="620" height="84" rx="10" fill="#f1f1eb" stroke="#1a1a1e" stroke-width="1.5"/>
+  <text x="326" y="510" font-size="16.5" font-weight="600" fill="#1a1a1e">One ledger · transactions · payments · expenses</text>
+  <text x="326" y="536" font-size="13.5" font-weight="600" fill="#8a3033">financials computed from records, never from display fields</text>
+
+  <line x1="610" y1="558" x2="610" y2="592" stroke="#1a1a1e" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <text x="630" y="616" font-size="14.5" font-weight="600" fill="#1a1a1e">Dashboard · net profit · active inventory · receivables</text>
+</svg>

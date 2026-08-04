@@ -1,0 +1,66 @@
+---
+const { pathname } = Astro.url;
+const links = [
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+];
+const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
+---
+
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="wordmark" href="/">Ahmad Allaou</a>
+    <nav aria-label="Main">
+      {
+        links.map((l) => (
+          <a class:list={['nlink', { active: isActive(l.href) }]} href={l.href}>
+            {l.label}
+          </a>
+        ))
+      }
+      <a class="nlink" href="mailto:allaouahmadaac@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style is:global>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease);
+  }
+  .site-nav.scrolled {
+    border-bottom-color: var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .wordmark {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 480;
+    letter-spacing: -0.01em;
+  }
+  .site-nav nav {
+    display: flex;
+    gap: 26px;
+  }
+  .nlink {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: color 0.2s;
+  }
+  .nlink:hover,
+  .nlink.active {
+    color: var(--ink);
+  }
+</style>

@@ -1,0 +1,261 @@
+---
+import Base from '../layouts/Base.astro';
+import { CATEGORIES } from '../lib/categories';
+
+// TODO(resume): add the experience timeline and education once the resume lands.
+const skills: { area: keyof typeof CATEGORIES; items: string[] }[] = [
+  { area: 'software', items: ['TypeScript', 'React / Next.js', 'Python', 'FastAPI', 'Node.js', 'Auth & multi-tenancy', 'Docker', 'AWS (CDK, ECS, Aurora)', 'Remotion motion graphics'] },
+  { area: 'data-engineering', items: ['SQL Server', 'PostgreSQL', 'ETL & integration', 'Temporal workflows', 'Playwright automation', 'EDI (270/271)', 'Azure'] },
+  { area: 'data-science', items: ['Claude Agent SDK & Bedrock', 'MCP servers & tools', 'Multi-agent orchestration', 'Document intelligence', 'Voice agents', 'Prompt & eval design'] },
+  { area: 'analytics', items: ['Cohort & population analysis', 'Streamlit', 'Plotly', 'Operational KPIs'] },
+  { area: 'business-intelligence', items: ['Power BI', 'Microsoft Fabric', 'DAX', 'Dashboard design', 'Recharts', 'Data storytelling'] },
+];
+
+const industries: { name: string; blurb: string; terms: string[] }[] = [
+  {
+    name: 'Healthcare',
+    blurb:
+      'I work inside a multispecialty physician group, so I know the operation and not just the schema: how a visit becomes a claim, why a denial happens, what a scheduler has to know before booking, and where patient data can and cannot go. I have built the EHR automation platform, the scheduling product, the claims intelligence tool, and the internal ops hub that group runs on.',
+    terms: ['eClinicalWorks / EHR integration', 'Revenue cycle & denials', 'EDI 270/271 eligibility', 'HIPAA & PHI safety', 'Scheduling operations', 'Payer & provider directories', 'Population health'],
+  },
+  {
+    name: 'Logistics & supply chain',
+    blurb:
+      'Third-party logistics from the warehouse floor outward: inbound and outbound work orders, pallet storage, FBA prep for e-commerce brands, and the billing that has to fall out of all of it correctly. I built the client portal, the inventory ledger, and the billing engine a Houston 3PL runs its client business on.',
+    terms: ['3PL warehouse operations', 'Inbound & outbound work orders', 'Pallet storage & handling billing', 'Amazon FBA prep', 'SKU catalogs & inventory ledgers', 'Client invoicing'],
+  },
+  {
+    name: 'Automotive retail',
+    blurb:
+      'Wholesale and retail dealership operations: buying at auction, tracking reconditioning cost against each unit, chasing titles, and settling with export partners months after the car ships. I built the dealer management system three dealerships operate on, plus the sourcing engine that feeds it inventory.',
+    terms: ['Dealer management (DMS)', 'Auction buying (OpenLane, Manheim, ACV)', 'Profit per unit & recon cost', 'Title tracking', 'Retail vs wholesale vs export', 'Texas VIT & tax forms'],
+  },
+];
+---
+
+<Base
+  title="About · Ahmad Allaou"
+  description="About Ahmad Allaou, an engineer building software, data, and agentic AI systems across healthcare, logistics and supply chain, and automotive."
+>
+  <section class="container head">
+    <p class="label reveal">About</p>
+    <h1 class="reveal" style="--reveal-delay:60ms">
+      One engineer,<br />the whole data lifecycle.
+    </h1>
+  </section>
+
+  <section class="container body-grid">
+    <div class="bio reveal">
+      <p>
+        I'm Ahmad Allaou, an engineer based in Houston. I build software and data systems for
+        healthcare, logistics, and automotive businesses. The kind of work where the data is
+        messy, the stakes are real, and shipping matters.
+      </p>
+      <p>
+        The work runs in three lanes that feed each other. <strong>Full-stack products</strong>,
+        meaning patient-facing portals, multi-tenant SaaS, and B2B platforms.
+        <strong>Business intelligence</strong>, meaning claims analytics, Power BI estates, and
+        the dashboards leadership actually runs on. And the lane I'm deepest in right now,
+        <strong>agentic AI</strong>: Claude-based copilots live in production, an MCP platform
+        that turns an EHR into agent tools, document intelligence, and voice agents.
+      </p>
+      <p>
+        What I care about most is understanding the business before writing the software. Every
+        project on this site started as an operational problem someone was losing money or hours
+        to, not as a technical brief. I like owning that problem end to end: the schema, the
+        pipeline, the API, the interface, the agent on top, and the launch video.
+      </p>
+      <p>
+        This site is a living index of that work. Some projects are open and linkable. Others run
+        inside production healthcare environments and are written up with details abstracted.
+      </p>
+    </div>
+
+    <aside class="facts reveal" style="--reveal-delay:100ms">
+      <div class="fact">
+        <span class="fhead">Location</span>
+        <span>Houston, TX</span>
+      </div>
+      <div class="fact">
+        <span class="fhead">Currently</span>
+        <span>CLS Health, software &amp; data</span>
+      </div>
+      <div class="fact">
+        <span class="fhead">Industries</span>
+        <span>Healthcare · Logistics &amp; supply chain · Automotive</span>
+      </div>
+      <div class="fact">
+        <span class="fhead">Email</span>
+        <a class="tlink" href="mailto:allaouahmadaac@gmail.com">allaouahmadaac@gmail.com</a>
+      </div>
+      <div class="fact">
+        <span class="fhead">GitHub</span>
+        <a class="tlink" href="https://github.com/ucbahallaou" target="_blank" rel="noopener">github.com/ucbahallaou</a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="container section">
+    <p class="label reveal">Industries I know</p>
+    <hr class="hairline" style="margin-top:14px" />
+    <div class="ind-rows">
+      {
+        industries.map((ind, i) => (
+          <div class="ind-row reveal" style={`--reveal-delay:${i * 60}ms`}>
+            <h2 class="ind-name">{ind.name}</h2>
+            <div class="ind-body">
+              <p class="ind-blurb">{ind.blurb}</p>
+              <div class="skill-chips">
+                {ind.terms.map((t) => (
+                  <span class="chip">{t}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section">
+    <p class="label reveal">Skills by discipline</p>
+    <hr class="hairline" style="margin-top:14px" />
+    <div class="skill-rows">
+      {
+        skills.map((s, i) => (
+          <div class="skill-row reveal" style={`--reveal-delay:${i * 40}ms`}>
+            <span class="cat">
+              <span class="dot" style={`background:${CATEGORIES[s.area].color}`} />
+              {CATEGORIES[s.area].label}
+            </span>
+            <div class="skill-chips">
+              {s.items.map((item) => (
+                <span class="chip">{item}</span>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(50px, 9vh, 100px);
+  }
+  .head h1 {
+    font-size: clamp(2.4rem, 5.4vw, 4rem);
+    margin-top: 18px;
+  }
+
+  .body-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+    gap: clamp(32px, 6vw, 90px);
+    margin-top: clamp(36px, 6vh, 64px);
+  }
+  @media (max-width: 760px) {
+    .body-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .bio {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #2c2c31;
+    max-width: 60ch;
+  }
+  .bio p + p {
+    margin-top: 1.1em;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    border-left: 1px solid var(--line);
+    padding-left: clamp(20px, 3vw, 36px);
+    align-self: start;
+    font-size: 14.5px;
+  }
+  @media (max-width: 760px) {
+    .facts {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+  }
+  .fhead {
+    display: block;
+    font-size: 11px;
+    font-weight: 550;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+
+  .section {
+    margin-top: clamp(56px, 10vh, 100px);
+  }
+
+  .ind-rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .ind-row {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 700px) {
+    .ind-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+  .ind-name {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 450;
+    letter-spacing: -0.008em;
+    margin: 0;
+  }
+  .ind-blurb {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #2c2c31;
+    max-width: 62ch;
+    margin: 0 0 16px;
+  }
+
+  .skill-rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .skill-row {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 700px) {
+    .skill-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+  .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+</style>

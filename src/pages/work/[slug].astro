@@ -1,0 +1,575 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CoverArt from '../../components/CoverArt.astro';
+import { CATEGORIES } from '../../lib/categories';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+const cat = CATEGORIES[d.category];
+const hasLinks = d.links.github || d.links.live || d.links.docs;
+
+const all = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order || b.data.date.valueOf() - a.data.date.valueOf()
+);
+const idx = all.findIndex((p) => p.id === project.id);
+const prev = idx > 0 ? all[idx - 1] : undefined;
+const next = idx < all.length - 1 ? all[idx + 1] : undefined;
+---
+
+<Base title={`${d.title} · Ahmad Allaou`} description={d.summary}>
+  <article>
+    <header class="container phead">
+      <a class="back reveal" href="/work">← All work</a>
+      <div class="reveal" style="--reveal-delay:60ms; margin-top: 34px;">
+        <span class="cat">
+          <span class="dot" style={`background:${cat.color}`}></span>
+          {cat.label}
+        </span>
+      </div>
+      <h1 class="reveal" style="--reveal-delay:120ms">{d.title}</h1>
+      <p class="plede reveal" style="--reveal-delay:180ms">{d.summary}</p>
+
+      {
+        d.glance && (
+          <div class="glance reveal" style="--reveal-delay:220ms">
+            <div class="g-item">
+              <span class="mhead">What it is</span>
+              <p>{d.glance.what}</p>
+            </div>
+            <div class="g-item">
+              <span class="mhead">Who uses it</span>
+              <p>{d.glance.who}</p>
+            </div>
+            <div class="g-item">
+              <span class="mhead">Why it matters</span>
+              <p>{d.glance.why}</p>
+            </div>
+          </div>
+        )
+      }
+
+      <div class="meta reveal" style="--reveal-delay:260ms">
+        <div class="meta-item">
+          <span class="mhead">Year</span>
+          <span class="mval">{d.date.getFullYear()}</span>
+        </div>
+        {
+          d.adoption && (
+            <div class="meta-item">
+              <span class="mhead">In use</span>
+              <span class="mval">{d.adoption}</span>
+            </div>
+          )
+        }
+        {
+          d.stack.length > 0 && (
+            <div class="meta-item">
+              <span class="mhead">Stack</span>
+              <div class="chips">
+                {d.stack.map((s) => (
+                  <span class="chip">{s}</span>
+                ))}
+              </div>
+            </div>
+          )
+        }
+        {
+          hasLinks && (
+            <div class="meta-item">
+              <span class="mhead">Links</span>
+              <div class="mlinks">
+                {d.links.github && (
+                  <a class="tlink" href={d.links.github} target="_blank" rel="noopener">
+                    GitHub ↗
+                  </a>
+                )}
+                {d.links.live && (
+                  <a class="tlink" href={d.links.live} target="_blank" rel="noopener">
+                    Live ↗
+                  </a>
+                )}
+                {d.links.docs && (
+                  <a class="tlink" href={d.links.docs} target="_blank" rel="noopener">
+                    Docs ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="container">
+      <div
+        class:list={['cover-hero', 'reveal', { 'has-img': Boolean(d.heroVideo || d.hero || d.cover) }]}
+        transition:name={`cover-${project.id}`}
+      >
+        {
+          d.heroVideo ? (
+            <video
+              src={d.heroVideo.src}
+              poster={d.heroVideo.poster}
+              autoplay
+              muted
+              loop={d.heroVideo.loop}
+              controls={!d.heroVideo.loop}
+              playsinline
+              preload="metadata"
+              data-autoplay
+            />
+          ) : d.hero || d.cover ? (
+            <img src={d.hero ?? d.cover} alt={`${d.title} overview`} />
+          ) : (
+            <CoverArt kind={d.coverArt} />
+          )
+        }
+      </div>
+    </div>
+
+    {
+      d.metrics.length > 0 && (
+        <div class="container">
+          <div class="metrics mblock">
+            {d.metrics.map((m) => (
+              <div class="metric">
+                <div class="value">{m.value}</div>
+                <div class="mlabel">{m.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    <div class="container">
+      {
+        d.confidential && (
+          <p class="conf-note">
+            Proprietary production system, written up here with details abstracted and any data
+            shown anonymized or synthetic.
+          </p>
+        )
+      }
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    {
+      d.embed && (
+        <div class="container embed-wrap">
+          <p class="label">Live demo</p>
+          <div class="embed">
+            <iframe src={d.embed} title={`${d.title} interactive demo`} loading="lazy" allowfullscreen />
+          </div>
+        </div>
+      )
+    }
+
+    {
+      d.gallery.length > 0 && (
+        <div class="container gallery-wrap">
+          <p class="label">Gallery</p>
+          <div class="gallery">
+            {d.gallery.map((g, i) => (
+              <figure>
+                {g.video ? (
+                  <div class="shot vid">
+                    <video
+                      src={g.video}
+                      poster={g.poster}
+                      controls={!g.loop}
+                      muted={g.loop}
+                      loop={g.loop}
+                      playsinline
+                      preload="metadata"
+                      data-loop={g.loop ? '' : undefined}
+                    />
+                  </div>
+                ) : (
+                  <button
+                    class="shot"
+                    data-lightbox={g.src}
+                    data-caption={g.caption || ''}
+                    aria-label={`Open image ${i + 1} full size`}
+                  >
+                    <img src={g.src} alt={g.caption || `${d.title} screenshot ${i + 1}`} loading="lazy" />
+                  </button>
+                )}
+                {g.caption && <figcaption>{g.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    <nav class="container pn" aria-label="Project navigation">
+      <hr class="hairline" />
+      <div class="pn-row">
+        {
+          prev ? (
+            <a class="pn-link" href={`/work/${prev.id}`}>
+              <span class="pn-dir">← Previous</span>
+              <span class="pn-title">{prev.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next ? (
+            <a class="pn-link pn-next" href={`/work/${next.id}`}>
+              <span class="pn-dir">Next →</span>
+              <span class="pn-title">{next.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+      </div>
+    </nav>
+  </article>
+
+  <dialog id="lightbox" class="lightbox">
+    <button class="lb-close" aria-label="Close image">×</button>
+    <img id="lb-img" src="" alt="" />
+    <p id="lb-cap"></p>
+  </dialog>
+</Base>
+
+<style>
+  .phead {
+    padding-top: clamp(40px, 7vh, 80px);
+  }
+  .back {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: color 0.2s;
+  }
+  .back:hover {
+    color: var(--ink);
+  }
+  .phead h1 {
+    font-size: clamp(2.3rem, 5.2vw, 3.8rem);
+    margin-top: 16px;
+    max-width: 22ch;
+  }
+  .plede {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 58ch;
+    margin-top: 18px;
+  }
+
+  .glance {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 38px;
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 720px) {
+    .glance {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 22px 0;
+    }
+  }
+  .g-item p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #2c2c31;
+    margin: 0;
+    max-width: 40ch;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 60px;
+    margin-top: 38px;
+  }
+  .mhead {
+    display: block;
+    font-size: 11px;
+    font-weight: 550;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 9px;
+  }
+  .mval {
+    font-size: 14.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 480px;
+  }
+  .mlinks {
+    display: flex;
+    gap: 18px;
+    font-size: 14px;
+  }
+
+  .cover-hero {
+    margin-top: 46px;
+    aspect-ratio: 16 / 9;
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .cover-hero img,
+  .cover-hero svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* real images (diagrams, screenshots) show at natural ratio, uncropped */
+  .cover-hero.has-img {
+    aspect-ratio: auto;
+  }
+  .cover-hero.has-img img {
+    height: auto;
+    object-fit: unset;
+    display: block;
+  }
+  .cover-hero.has-img video {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .mblock {
+    margin-top: 50px;
+    padding: 34px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .conf-note {
+    margin-top: 40px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 16px;
+    max-width: 66ch;
+  }
+
+  .prose {
+    margin-top: 44px;
+  }
+
+  .embed-wrap {
+    margin-top: 56px;
+  }
+  .embed {
+    margin-top: 16px;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--canvas);
+  }
+  .embed iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .gallery-wrap {
+    margin-top: 56px;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+    gap: 20px;
+    margin-top: 16px;
+  }
+  .shot {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: zoom-in;
+    background: var(--canvas);
+    transition: border-color 0.25s;
+  }
+  .shot:hover {
+    border-color: var(--line-strong);
+  }
+  .shot img {
+    width: 100%;
+    display: block;
+  }
+  .shot.vid {
+    cursor: default;
+  }
+  .shot video {
+    width: 100%;
+    display: block;
+  }
+  figure {
+    margin: 0;
+  }
+  figcaption {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin-top: 8px;
+  }
+
+  .pn {
+    margin-top: 70px;
+  }
+  .pn-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 26px;
+  }
+  .pn-link {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-width: 44%;
+  }
+  .pn-next {
+    text-align: right;
+  }
+  .pn-dir {
+    font-size: 11px;
+    font-weight: 550;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .pn-title {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 460;
+    transition: color 0.25s;
+  }
+  .pn-link:hover .pn-title {
+    color: var(--accent);
+  }
+
+  .lightbox {
+    border: 0;
+    border-radius: 12px;
+    padding: 0;
+    background: transparent;
+    max-width: min(1100px, 92vw);
+    max-height: 90vh;
+  }
+  .lightbox::backdrop {
+    background: rgba(20, 20, 24, 0.82);
+  }
+  .lightbox img {
+    max-width: min(1100px, 92vw);
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  .lightbox p {
+    color: #e8e8e2;
+    font-size: 13.5px;
+    text-align: center;
+    padding: 12px 0 0;
+  }
+  .lb-close {
+    position: absolute;
+    top: -2px;
+    right: 6px;
+    z-index: 2;
+    background: transparent;
+    border: 0;
+    color: #fff;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 8px;
+  }
+</style>
+
+<script>
+  function initLightbox() {
+    const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+    if (!dialog) return;
+    const img = document.getElementById('lb-img') as HTMLImageElement | null;
+    const cap = document.getElementById('lb-cap');
+    if (!img || !cap) return;
+
+    document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        img.src = btn.dataset.lightbox || '';
+        cap.textContent = btn.dataset.caption || '';
+        dialog.showModal();
+      });
+    });
+    dialog.querySelector('.lb-close')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+  // Under prefers-reduced-motion the hero video must not autoplay, so swap it
+  // to a poster-and-controls player instead.
+  function initHeroVideo() {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.controls = true;
+    });
+  }
+
+  // Silent feature loops play only while on screen, so a page of them doesn't
+  // decode every clip at once. Reduced motion gets a poster and controls.
+  function initLoopVideos() {
+    const loops = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
+    if (!loops.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      loops.forEach((v) => {
+        v.controls = true;
+        v.loop = false;
+      });
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    loops.forEach((v) => io.observe(v));
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    initLightbox();
+    initHeroVideo();
+    initLoopVideos();
+  });
+</script>

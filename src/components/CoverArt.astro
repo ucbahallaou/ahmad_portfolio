@@ -1,0 +1,132 @@
+---
+/**
+ * Generated line-art covers, used whenever a project has no screenshot yet.
+ * Monochrome ink strokes on the shared canvas background, so every project
+ * looks intentional from day one, even before real images exist.
+ */
+interface Props {
+  kind?: 'line' | 'bars' | 'scatter' | 'network' | 'flow' | 'grid';
+}
+const { kind = 'line' } = Astro.props;
+---
+
+{
+  kind === 'line' && (
+    <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#d9d9d0" stroke-width="1">
+        <line x1="40" y1="60" x2="360" y2="60" />
+        <line x1="40" y1="110" x2="360" y2="110" />
+        <line x1="40" y1="160" x2="360" y2="160" />
+      </g>
+      <path
+        d="M40 196 C 80 188, 96 162, 124 166 S 168 142, 196 132 S 240 138, 262 110 S 312 78, 332 66 L 360 54"
+        fill="none"
+        stroke="#1a1a1e"
+        stroke-width="1.8"
+      />
+      <circle cx="360" cy="54" r="4" fill="#1a1a1e" />
+      <circle cx="196" cy="132" r="3.2" fill="none" stroke="#1a1a1e" stroke-width="1.4" />
+    </svg>
+  )
+}
+{
+  kind === 'bars' && (
+    <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <line x1="40" y1="200" x2="360" y2="200" stroke="#1a1a1e" stroke-width="1.4" />
+      <g fill="none" stroke="#1a1a1e" stroke-width="1.6">
+        <rect x="58" y="138" width="30" height="62" />
+        <rect x="106" y="112" width="30" height="88" />
+        <rect x="154" y="150" width="30" height="50" />
+        <rect x="250" y="96" width="30" height="104" />
+        <rect x="298" y="124" width="30" height="76" />
+      </g>
+      <rect x="202" y="66" width="30" height="134" fill="#1a1a1e" />
+    </svg>
+  )
+}
+{
+  kind === 'scatter' && (
+    <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#d9d9d0" stroke-width="1">
+        <line x1="48" y1="36" x2="48" y2="206" />
+        <line x1="48" y1="206" x2="356" y2="206" />
+      </g>
+      <g fill="#1a1a1e">
+        <circle cx="92" cy="172" r="4" />
+        <circle cx="124" cy="150" r="3" />
+        <circle cx="150" cy="166" r="5" />
+        <circle cx="180" cy="120" r="3.4" />
+        <circle cx="206" cy="138" r="4.4" />
+        <circle cx="238" cy="98" r="3" />
+        <circle cx="268" cy="112" r="5.2" />
+        <circle cx="296" cy="76" r="3.6" />
+        <circle cx="322" cy="88" r="4" />
+      </g>
+      <circle cx="252" cy="64" r="7" fill="none" stroke="#1a1a1e" stroke-width="1.6" />
+      <path d="M64 188 L 344 60" stroke="#1a1a1e" stroke-width="1" stroke-dasharray="3 5" fill="none" />
+    </svg>
+  )
+}
+{
+  kind === 'network' && (
+    <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#1a1a1e" stroke-width="1.1">
+        <line x1="84" y1="80" x2="196" y2="126" />
+        <line x1="84" y1="80" x2="150" y2="190" />
+        <line x1="196" y1="126" x2="150" y2="190" />
+        <line x1="196" y1="126" x2="300" y2="70" />
+        <line x1="196" y1="126" x2="318" y2="178" />
+        <line x1="300" y1="70" x2="318" y2="178" />
+      </g>
+      <g fill="#f1f1eb" stroke="#1a1a1e" stroke-width="1.6">
+        <circle cx="84" cy="80" r="13" />
+        <circle cx="150" cy="190" r="10" />
+        <circle cx="300" cy="70" r="11" />
+        <circle cx="318" cy="178" r="9" />
+      </g>
+      <circle cx="196" cy="126" r="15" fill="#1a1a1e" />
+    </svg>
+  )
+}
+{
+  kind === 'flow' && (
+    <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#1a1a1e" stroke-width="1.6">
+        <rect x="44" y="100" width="74" height="50" rx="8" />
+        <rect x="164" y="100" width="74" height="50" rx="8" />
+        <rect x="284" y="100" width="74" height="50" rx="8" />
+      </g>
+      <g stroke="#1a1a1e" stroke-width="1.4" fill="#1a1a1e">
+        <line x1="118" y1="125" x2="156" y2="125" />
+        <path d="M150 120 L 160 125 L 150 130 Z" stroke="none" />
+        <line x1="238" y1="125" x2="276" y2="125" />
+        <path d="M270 120 L 280 125 L 270 130 Z" stroke="none" />
+      </g>
+      <g stroke="#d9d9d0" stroke-width="1.4">
+        <line x1="64" y1="112" x2="98" y2="112" />
+        <line x1="64" y1="122" x2="98" y2="122" />
+        <line x1="64" y1="132" x2="90" y2="132" />
+      </g>
+      <circle cx="321" cy="125" r="9" fill="#1a1a1e" />
+    </svg>
+  )
+}
+{
+  kind === 'grid' && (
+    <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#1a1a1e" stroke-width="1.2">
+        {Array.from({ length: 4 }).map((_, r) =>
+          Array.from({ length: 7 }).map((_, c) => (
+            <rect x={62 + c * 42} y={48 + r * 42} width="28" height="28" rx="5" />
+          ))
+        )}
+      </g>
+      <g fill="#1a1a1e">
+        <rect x={62 + 1 * 42} y={48 + 1 * 42} width="28" height="28" rx="5" />
+        <rect x={62 + 4 * 42} y={48 + 0 * 42} width="28" height="28" rx="5" />
+        <rect x={62 + 5 * 42} y={48 + 2 * 42} width="28" height="28" rx="5" />
+        <rect x={62 + 2 * 42} y={48 + 3 * 42} width="28" height="28" rx="5" />
+      </g>
+    </svg>
+  )
+}

@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { CATEGORIES, CATEGORY_IDS } from '../../lib/categories';
+
+const all = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order || b.data.date.valueOf() - a.data.date.valueOf()
+);
+const counts = Object.fromEntries(
+  CATEGORY_IDS.map((c) => [c, all.filter((p) => p.data.category === c).length])
+);
+---
+
+<Base title="Work · Ahmad Allaou" description="All projects: software, data engineering, agentic AI, analytics, and business intelligence.">
+  <section class="container head">
+    <p class="label reveal">Work</p>
+    <h1 class="reveal" style="--reveal-delay:60ms">All projects</h1>
+    <div class="filter reveal" style="--reveal-delay:140ms" role="group" aria-label="Filter projects by discipline">
+      <button data-filter="all" aria-pressed="true">All <span class="count">{all.length}</span></button>
+      {
+        CATEGORY_IDS.filter((id) => counts[id] > 0).map((id) => (
+          <button data-filter={id} aria-pressed="false">
+            {CATEGORIES[id].label} <span class="count">{counts[id]}</span>
+          </button>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="grid" id="project-grid">
+      {all.map((p, i) => <ProjectCard project={p} revealDelay={(i % 3) * 60} />)}
+    </div>
+    <p class="empty" id="empty-note" hidden>Nothing in this category yet.</p>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(50px, 9vh, 100px);
+  }
+  .head h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    margin-top: 18px;
+  }
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 30px 0 36px;
+  }
+  .filter button {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: border-color 0.25s var(--ease), background 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .filter button:hover {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  .filter button[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .filter .count {
+    opacity: 0.55;
+    margin-left: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .empty {
+    color: var(--ink-2);
+    padding: 40px 0;
+    font-size: 15px;
+  }
+</style>
+
+<script>
+  function initFilter() {
+    const grid = document.getElementById('project-grid');
+    if (!grid) return;
+    const buttons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('.filter button')
+    );
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.card'));
+    const empty = document.getElementById('empty-note');
+
+    function apply(filter: string, push = true) {
+      let shown = 0;
+      for (const card of cards) {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.style.display = show ? '' : 'none';
+        if (show) shown++;
+      }
+      if (empty) empty.hidden = shown > 0;
+      for (const b of buttons)
+        b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+      if (push) {
+        const url = new URL(location.href);
+        if (filter === 'all') url.searchParams.delete('c');
+        else url.searchParams.set('c', filter);
+        history.replaceState(null, '', url);
+      }
+    }
+
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => apply(b.dataset.filter || 'all'))
+    );
+
+    const initial = new URL(location.href).searchParams.get('c');
+    if (initial && buttons.some((b) => b.dataset.filter === initial)) {
+      apply(initial, false);
+    }
+  }
+  document.addEventListener('astro:page-load', initFilter);
+</script>

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Not found · Ahmad Allaou">
+  <section class="container nf">
+    <p class="label">404</p>
+    <h1>This page wandered off<br />the dashboard.</h1>
+    <a class="button solid" href="/">Back home</a>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-top: clamp(80px, 18vh, 180px);
+    padding-bottom: 60px;
+  }
+  .nf h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    margin: 18px 0 34px;
+  }
+</style>

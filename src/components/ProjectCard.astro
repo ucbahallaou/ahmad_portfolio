@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORIES } from '../lib/categories';
+import CoverArt from './CoverArt.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  revealDelay?: number;
+}
+
+const { project, revealDelay = 0 } = Astro.props;
+const { title, summary, category, cover, coverVideo, coverArt, date, adoption } = project.data;
+const cat = CATEGORIES[category];
+---
+
+<a
+  class="card reveal"
+  href={`/work/${project.id}`}
+  style={`--reveal-delay:${revealDelay}ms`}
+  data-category={category}
+>
+  <div class="cover" transition:name={`cover-${project.id}`}>
+    {
+      coverVideo ? (
+        <video src={coverVideo} poster={cover} muted loop playsinline preload="metadata" data-hover-video />
+      ) : cover ? (
+        <img src={cover} alt="" loading="lazy" />
+      ) : (
+        <CoverArt kind={coverArt} />
+      )
+    }
+  </div>
+  <div class="body">
+    <div class="meta-row">
+      <span class="cat">
+        <span class="dot" style={`background:${cat.color}`}></span>
+        {cat.label}
+      </span>
+      <span class="year">{date.getFullYear()}</span>
+    </div>
+    <h3 class="title">{title}</h3>
+    <p class="summary">{summary}</p>
+    {adoption && <p class="adoption"><span class="live-dot" aria-hidden="true"></span>In use · {adoption}</p>}
+  </div>
+</a>
+
+<script>
+  function initHoverVideos() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll<HTMLVideoElement>('video[data-hover-video]').forEach((vid) => {
+      const card = vid.closest('a.card');
+      if (!card) return;
+      const play = () => vid.play().catch(() => {});
+      const stop = () => {
+        vid.pause();
+        vid.currentTime = 0;
+      };
+      card.addEventListener('mouseenter', play);
+      card.addEventListener('mouseleave', stop);
+      card.addEventListener('focusin', play);
+      card.addEventListener('focusout', stop);
+    });
+  }
+  document.addEventListener('astro:page-load', initHoverVideos);
+</script>
