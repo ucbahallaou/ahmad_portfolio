@@ -23,7 +23,11 @@ const prev = idx > 0 ? all[idx - 1] : undefined;
 const next = idx < all.length - 1 ? all[idx + 1] : undefined;
 ---
 
-<Base title={`${d.title} · Ahmad Allaou`} description={d.summary}>
+<Base
+  title={`${d.title} · Ahmad Allaou`}
+  description={d.summary}
+  ogImage={`/og/${project.id}.png`}
+>
   <article>
     <header class="container phead">
       <a class="back reveal" href="/work">← All work</a>

@@ -10,12 +10,19 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  /** Path under /public, e.g. "/og/kairos-scheduling.png". Falls back to the site card. */
+  ogImage?: string;
 }
 
 const {
   title = 'Ahmad Allaou · Software, Data & AI',
   description = 'Portfolio of Ahmad Allaou. Full-stack products, business intelligence, and agentic AI systems in production across healthcare, logistics, and automotive.',
+  ogImage = '/og/default.png',
 } = Astro.props;
+
+// Link previews need absolute URLs, so resolve everything against `site`.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageUrl = new URL(ogImage, Astro.site).href;
 ---
 
 <!doctype html>
@@ -26,10 +33,21 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
     <meta name="generator" content={Astro.generator} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Ahmad Allaou" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <script is:inline>
       // reveal-on-scroll styles are gated on this class so content stays
       // fully visible when JavaScript is unavailable
